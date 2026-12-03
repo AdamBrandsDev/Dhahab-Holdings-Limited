@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="dh-no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+{{head_extra}}  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('dh-no-js', 'dh-js');
+    try { if (sessionStorage.getItem('dhIntro')) document.documentElement.classList.add('dh-no-pre'); } catch (e) {}
+  </script>
+</head>
+<body class="{{body_class}}">
+<div class="dh-site" id="top">
+
+  <!-- Preloader: shown once per visit (first page opened) -->
+  <div class="dh-preloader" aria-hidden="true">
+    <div class="dh-preloader__inner">
+      <img class="dh-preloader__logo" src="{{LOGO}}" alt="" width="{{LOGO_W}}" height="{{LOGO_H}}">
+      <span class="dh-preloader__line"></span>
+    </div>
+  </div>
+
+  <a class="dh-skip" href="#main">Skip to content</a>
+
+{{header}}
+  <main id="main">
+{{content}}
+  </main>
+
+{{footer}}
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Dhahab Holdings Limited — behaviour
-   Vanilla JavaScript, no dependencies. Every feature is independent and
-   degrades gracefully: if this file fails, the page remains fully readable.
+   Dhahab Holdings Limited — behaviour (vanilla JS, no dependencies)
+   Every feature is independent and degrades gracefully: if this file fails,
+   the pages stay fully readable.
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,10 +10,6 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-
-  /* ---- Footer year ----------------------------------------------------- */
-  var yr = $('#dh-year');
-  if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---- Split headlines into masked words ------------------------------- */
   function splitWords(el) {
@@ -36,9 +32,9 @@
 
   /* ---- Reveal on scroll ------------------------------------------------ */
   var revealTargets = $$('[data-dh-words], .dh-fade, .dh-unveil');
-  var heroTargets = revealTargets.filter(function (el) { return el.closest('.dh-hero'); });
+  var inHero = function (el) { return el.closest('.dh-hero, .dh-pagehero'); };
+  var heroTargets = revealTargets.filter(inHero);
   var io = null;
-
   function reveal(el) { el.classList.add('is-in'); }
 
   if ('IntersectionObserver' in window && !reduce) {
@@ -46,7 +42,7 @@
     // watched through their parent and revealed together.
     var watch = new Map();
     revealTargets.forEach(function (el) {
-      if (el.closest('.dh-hero')) return;
+      if (inHero(el)) return;
       var host = el.classList.contains('dh-unveil') ? el.parentElement : el;
       if (!watch.has(host)) watch.set(host, []);
       watch.get(host).push(el);
@@ -63,7 +59,7 @@
     revealTargets.forEach(reveal);
   }
 
-  /* ---- Preloader and page-ready sequence ------------------------------- */
+  /* ---- Preloader (first page of a visit) and page-ready sequence ------- */
   var pre = $('.dh-preloader');
   var started = Date.now();
   var MIN_MS = 1700;
@@ -71,50 +67,42 @@
   function ready() {
     root.classList.add('dh-ready');
     document.body.classList.remove('dh-is-loading');
-    // Hero sequence follows the curtain lifting
-    setTimeout(function () { heroTargets.forEach(reveal); }, reduce ? 0 : 500);
+    setTimeout(function () { heroTargets.forEach(reveal); }, skipIntro ? 120 : 500);
   }
 
-  if (pre && !reduce) {
+  var skipIntro = reduce || root.classList.contains('dh-no-pre') || !pre;
+  if (!skipIntro) {
     document.body.classList.add('dh-is-loading');
     requestAnimationFrame(function () { pre.classList.add('is-loading'); });
     var finished = false;
     var finish = function () {
       if (finished) return;
       finished = true;
+      try { sessionStorage.setItem('dhIntro', '1'); } catch (e) {}
       var wait = Math.max(0, MIN_MS - (Date.now() - started));
       setTimeout(function () { pre.classList.add('is-done'); ready(); }, wait);
     };
-    if (document.readyState === 'complete') finish();
-    else window.addEventListener('load', finish);
-    setTimeout(finish, 4500); // never trap the visitor behind the loader
+    // Wait for every image so nothing pops in after the curtain lifts
+    var pending = $$('img').map(function (img) {
+      if (img.complete && img.naturalWidth) return Promise.resolve();
+      return new Promise(function (res) {
+        img.addEventListener('load', res, { once: true });
+        img.addEventListener('error', res, { once: true });
+      });
+    });
+    Promise.all(pending).then(finish);
+    setTimeout(finish, 15000); // safety net: never trap the visitor behind the loader
   } else {
+    try { sessionStorage.setItem('dhIntro', '1'); } catch (e) {}
     ready();
   }
 
-  /* ---- Header: stuck state, active link ----------- */
+  /* ---- Header: stuck state (header is always fixed and visible) -------- */
   var header = $('#dh-header');
-  var navLinks = $$('.dh-nav__link');
   var menuOpen = false;
-
-  function onHeaderScroll() {
-    header.classList.toggle('is-stuck', window.scrollY > 40);
-  }
+  function onHeaderScroll() { header.classList.toggle('is-stuck', window.scrollY > 40); }
   window.addEventListener('scroll', onHeaderScroll, { passive: true });
   onHeaderScroll();
-
-  var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); });
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id);
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { if (s) spy.observe(s); });
-  }
 
   /* ---- Mobile menu ----------------------------------------------------- */
   var burger = $('.dh-burger');
@@ -131,7 +119,9 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menuOpen) { setMenu(false); burger.focus(); }
   });
-  window.matchMedia('(min-width: 1181px)').addEventListener('change', function (m) { if (m.matches && menuOpen) setMenu(false); });
+  window.matchMedia('(min-width: 1361px)').addEventListener('change', function (m) { if (m.matches && menuOpen) setMenu(false); });
+  // Restore scrolling if the page is restored from the back/forward cache with the menu open
+  window.addEventListener('pageshow', function () { if (menuOpen) setMenu(false); });
 
   /* ---- Image parallax -------------------------------------------------- */
   var pxEls = $$('[data-dh-parallax]');
@@ -143,7 +133,7 @@
       var r = host.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
       var strength = parseFloat(el.getAttribute('data-dh-parallax')) || 0.1;
-      var progress = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1 … 1
+      var progress = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
       var shift = Math.max(-1, Math.min(1, progress)) * strength * r.height * 0.5;
       el.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
     });
@@ -156,44 +146,36 @@
     parallax();
   }
 
-    /* ---- Contact form modal (demo) --------------------------------------- */
-  var modal = $('#dh-contact-modal');
-  if (modal && typeof modal.showModal === 'function') {
-    var form = $('form', modal);
-    var done = $('.dh-modal__done', modal);
-    var lastFocus = null;
+  /* ---- Contact enquiry form (DEMO: validates, then shows a thank-you) --- */
+  var form = $('#dh-enquiry-form');
+  if (form) {
+    var done = $('#dh-form-done');
+    var type = $('#f-type');
+    var qs = new URLSearchParams(window.location.search).get('enquiry');
+    if (qs && type) { var opt = $('option[value="' + qs.replace(/[^a-z]/g, '') + '"]', type); if (opt) type.value = opt.value; }
 
-    $$('[data-dh-open-form]').forEach(function (trigger) {
-      trigger.addEventListener('click', function (e) {
-        e.preventDefault();
-        lastFocus = document.activeElement;
-        form.hidden = false;
-        done.hidden = true;
-        modal.showModal();
-        root.classList.add('dh-modal-open');
-      });
+    var messages = { name: 'Please enter your name.', email: 'Please enter a valid email address.', type: 'Please choose an option.', message: 'Please enter a message.', consent: 'Please confirm to continue.' };
+    function check(field) {
+      var wrap = field.closest('.dh-field');
+      var err = $('[data-error-for="' + field.id + '"]', form);
+      var ok = field.checkValidity();
+      if (wrap) wrap.classList.toggle('is-invalid', !ok);
+      field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (err) err.textContent = ok ? '' : (messages[field.id.replace('f-', '')] || 'This field is required.');
+      return ok;
+    }
+    $$('[required]', form).forEach(function (f) {
+      f.addEventListener('blur', function () { check(f); });
+      f.addEventListener('input', function () { if (f.closest('.dh-field').classList.contains('is-invalid')) check(f); });
     });
-
-    $$('[data-dh-close-form]', modal).forEach(function (btn) {
-      btn.addEventListener('click', function () { modal.close(); });
-    });
-
-    // Click on the dark backdrop closes the dialog (the panel fills the dialog, so
-    // only a backdrop click has the dialog itself as its target).
-    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
-
-    modal.addEventListener('close', function () {
-      root.classList.remove('dh-modal-open');
-      if (lastFocus) lastFocus.focus();
-    });
-
     form.addEventListener('submit', function (e) {
-      e.preventDefault(); // DEMO ONLY: replace with a real submission (see note below)
+      e.preventDefault(); // DEMO ONLY: replace with a real submission handler / form plugin
+      var firstBad = null;
+      $$('[required]', form).forEach(function (f) { if (!check(f) && !firstBad) firstBad = f; });
+      if (firstBad) { firstBad.focus(); return; }
       form.hidden = true;
       done.hidden = false;
-      form.reset();
       done.focus();
     });
   }
-
 })();

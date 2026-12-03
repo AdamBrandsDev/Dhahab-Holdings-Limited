@@ -1,68 +1,90 @@
-# Dhahab Holdings Limited – One-Page Website Preview
+# Dhahab Holdings Limited – 7-page website (preview)
 
 Open `index.html` in any modern browser. No build step, server or internet connection is needed.
 
-## Structure
+## Pages
+| File | Page |
+|---|---|
+| index.html | Home |
+| about.html | About Us |
+| what-we-do.html | What We Do |
+| where-we-operate.html | Where We Operate |
+| gold-in-ghana.html | Gold in Ghana |
+| compliance-policies.html | Compliance & Policies (AML, Anti-Bribery & Anti-Corruption, Modern Slavery Statement, Privacy Policy, Terms of Use, Report a Concern) |
+| contact.html | Contact (registered office, placeholders, enquiry form) |
+
+The footer legal links (Modern Slavery Statement, Privacy Policy, Terms of Use, Report a Concern) point to anchors on the Compliance & Policies page.
+
+## Folder structure
 ```
-index.html          Semantic HTML5, 9 sections in the requested order
-style.css           All styles, namespaced "dh-" and scoped to .dh-site
-script.js           Vanilla JS (preloader, word reveals, image unveil, parallax,
-                    fixed header, mobile menu)
-assets/fonts/       Cormorant Garamond + Montserrat, self-hosted (SIL OFL licence)
-assets/images/      Logo, favicon and the photo slots listed below
+*.html               The 7 finished pages (static, ready to open)
+style.css            All styling. Tokens (colours, fonts, spacing) are in section 1
+script.js            Vanilla JS: header, mobile menu, reveals, parallax, preloader, contact form (demo)
+assets/fonts/        Montserrat + Inter, self-hosted (SIL Open Font Licence)
+assets/images/       Photo slots + favicon;  assets/images/logo/ = logo files
+partials/            header.html, footer.html, cta.html, layout.html (shared components)
+src/                 Page bodies used by the optional builder
+tools/build.py       Optional: rebuilds all pages from partials + src (python3 tools/build.py)
+tools/make_placeholders.py   Regenerates the placeholder images (not needed once real photos are in)
 ```
 
-## IMPORTANT: photography
-The photo files in `assets/images/` (hero, intro, service, audience, approach, closing) are
-**tonal gold-and-black placeholders generated for layout review. They are not photographs.**
-Real Unsplash/Pexels downloads were not possible in the build environment.
-To finish the design, replace each file below with a real photo using the **same filename**
-(the layout, crops and parallax need no other changes). Check the licence on each download page.
+## Shared header / footer
+Header, footer and closing call-to-action are identical on every page. To change them, edit
+`partials/header.html` / `footer.html` / `cta.html` and run `python3 tools/build.py` (Python 3 only, no packages).
+If you prefer not to run Python, make the same edit in each of the 7 HTML files.
+In WordPress these map directly to the theme's header.php / footer.php (or Elementor header/footer templates).
 
-| File | Size | Suggested search (Unsplash / Pexels) |
-|---|---|---|
-| hero-gold-mine.jpg | 1920x1080 landscape | "gold mine", "open pit mine sunset", "mining dust golden hour" |
-| intro-gold-bars.jpg | 1000x1250 portrait | "gold bars", "gold bullion" |
-| service-introductions.jpg | 800x1000 portrait | "gold mining site", "miners at work" |
-| service-matching.jpg | 800x1000 portrait | "gold bullion close up", "gold ingots" |
-| service-facilitation.jpg | 800x1000 portrait | "mining machinery", "excavator quarry" |
-| audience-buyers.jpg | 1400x1400 square | "gold bars dark background", "bullion vault" |
-| audience-miners.jpg | 1400x900 landscape | "gold mine landscape", "mining pit aerial" |
-| approach-partnership.jpg | 1200x1500 portrait | "gold nuggets hand", "raw gold" |
-| closing-contact.jpg | 1920x1080 landscape | "gold dust dark", "mine tunnel light" |
-
-Tips: choose dark, warm, low-key images; export JPG at 75-82% quality, under ~400 KB each.
-Update the `alt` text in `index.html` to describe the real photos.
+## Brand system (style.css, section 1)
+White #FFFFFF, Soft Ivory #FAF8F3 (alternating sections), Charcoal #1E1E1E (text, header, footer, buttons),
+Solid Gold #C9A24C (thin rules, dividers, underlines, focus rings only; no gradients or metallic effects).
+Headings: Montserrat. Body: Inter.
 
 ## Logo
-`dhahab-logo-original.jpg` is the supplied file, untouched. `dhahab-logo.png` is the same artwork
-cropped and with the #1B1B1B background made transparent so it sits cleanly on photography.
-`favicon.png` is the gold "H" mark.
+Only ONE logo file was supplied with this brief (the white-on-dark version), so the header, footer and preloader
+all use it: `assets/images/logo/logo-primary.png` (transparent PNG of the supplied artwork, unaltered proportions
+and colours; the untouched original is `logo-original-supplied.jpg`).
+The three logo concepts were not attached. When the final logo is chosen:
+1. Replace `assets/images/logo/logo-primary.png` (keep the filename), or change `LOGO`, `LOGO_W`, `LOGO_H` at the top of `tools/build.py` and rebuild.
+2. The header, footer and preloader sit on charcoal, so use a light/white version of the logo.
 
-## Brand tokens (style.css, section 1)
-Gold #D4AF37, Muted Gold #C5A55A, Background #1B1B1B, Ivory #F4F1E8.
-Two supporting tones are derived from the background (#151515 deeper, #222120 raised).
+## IMPORTANT: photography
+The images in `assets/images/` are **tonal placeholders, not photographs**. Real Unsplash/Pexels downloads
+were not possible in the build environment. Replace each file with a real photo of the **same filename**.
+Aim for under ~400 KB per image (JPG 75-80% or WebP), then update the `alt` text where noted.
 
-## Placeholders to complete
-- Footer: email, phone and office address are marked `[ ... ]`.
-- Privacy Policy and Compliance links point to `#`.
-- Buttons for enquiries scroll to the closing section; "Contact Our Team" scrolls to the footer contact block.
-  Wire these to a form or mailto when the real details are available.
+| File | Size | Suggested subject |
+|---|---|---|
+| hero-gold-mine.jpg | 1920x1080 | Gold mining landscape, Ghana |
+| intro-gold-bars.jpg | 1000x1250 | Gold bars |
+| service-introductions.jpg | 800x1000 | Gold mining operation |
+| service-matching.jpg | 800x1000 | Gold bullion |
+| service-facilitation.jpg | 800x1000 | Mining machinery |
+| audience-buyers.jpg | 1400x1400 | Gold bars, dark/neutral |
+| audience-miners.jpg | 1400x900 | Mining site |
+| approach-partnership.jpg | 1200x1500 | Gold nuggets |
+| closing-contact.jpg | 1920x1080 | Dark, neutral landscape (used on every page's closing section) |
+| page-about / page-what-we-do / page-where-we-operate / page-gold-in-ghana / page-compliance / page-contact .jpg | 1920x900 | Page banner images (dark overlay is applied) |
+| about-overview.jpg | 1200x1400 | Gold bars / Ghana |
+| where-ghana.jpg | 1200x1400 | Ghana (e.g. Accra skyline or landscape) |
+| ghana-regions.jpg | 1400x1000 | Ghana mining landscape |
+| ghana-mining-process.jpg | 1400x1000 | Currently unused; available for the mining-process section |
 
-## Accessibility and performance
-Skip link, visible focus states, ARIA on the menu, `prefers-reduced-motion` disables the preloader,
-If JavaScript is disabled, all content is visible.
+Hero/banner photos sit under a charcoal overlay, so choose images with enough contrast for white text.
 
-## WordPress notes
-Each section is a self-contained block (`.dh-hero`, `.dh-intro`, `.dh-services`, `.dh-audience`,
-`.dh-process`, `.dh-approach`, `.dh-cta`, `.dh-footer`) suitable for Elementor HTML widgets or theme template parts.
-Reset rules use `:where()` so they do not out-rank theme styles.
+## Content to confirm before launch
+Nothing below was supplied, so it is either a visible placeholder or neutral draft wording for client approval:
+- **Placeholders:** email, phone, office hours (Contact); operating locations (Where We Operate); all policy texts and the concerns-reporting channel (Compliance & Policies); the "[once set up]" email domain note in the fraud warning (kept exactly as supplied).
+- **Draft wording to approve:** the About Us vision and values (derived from the supplied "Our Approach" copy), the short "Background" and "Business purpose" paragraphs, and the "Gold in Ghana" page.
+- **Gold in Ghana** is deliberately general: no production figures or statistics. Regional and regulatory statements were checked against public sources (including the Ghana Gold Board website) in December 2026. Ghana's gold-trading rules are changing, so please have the regulatory paragraph reviewed before launch.
+- No licences, certifications, partnerships, approvals or statistics are stated anywhere.
 
-## Revision 2 changes
-- Header is fixed and always visible (no hide-on-scroll). Its scrolled background is a pseudo-element, so no
-  transform/backdrop-filter sits on the element that contains the mobile drawer (root cause of the menu bug).
-- Hamburger menu applies below 1180px so the desktop nav never wraps.
-- Full-width layout: the max-width container was removed; side spacing is `--dh-gutter` (style.css, section 1).
-- Hero heading is 3 lines at every width; About heading is 2 lines or fewer, with the description aligned to it.
-- What We Do cards are equal height with vertically centred text (stacked cards on mobile share equal widths).
-- Custom cursor removed (HTML, CSS and JS); the default browser cursor is used.
+## Contact form (demo)
+The form validates fields in the browser, then shows a thank-you message. **It sends nothing.**
+For WordPress, replace it with Contact Form 7, WPForms or Fluent Forms (fields: name, company, email, phone, I am a Buyer/Miner/Other, message, consent).
+"Submit a Buyer Enquiry" and "Introduce Your Business" open the form with Buyer / Miner pre-selected.
+
+## Behaviour notes
+- Header is fixed on every page; solid charcoal once scrolled. Hamburger menu below 1360px.
+- The preloader plays once per visit (first page opened) and waits for images; later pages open straight away.
+- Animations respect `prefers-reduced-motion`. If JavaScript is off, all content is still visible.
+- All classes are prefixed `dh-` and scoped under `.dh-site`; reset rules use `:where()` so they do not out-rank theme styles.
