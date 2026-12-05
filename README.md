@@ -73,7 +73,7 @@ Hero/banner photos sit under a charcoal overlay, so choose images with enough co
 
 ## Content to confirm before launch
 Nothing below was supplied, so it is either a visible placeholder or neutral draft wording for client approval:
-- **Placeholders:** email, phone, office hours (Contact); operating locations (Where We Operate); all policy texts and the concerns-reporting channel (Compliance & Policies); the "[once set up]" email domain note in the fraud warning (kept exactly as supplied).
+- **Placeholders:** email, phone, office hours (Contact); operating locations (Where We Operate); all policy texts and the concerns-reporting channel (Compliance & Policies); the "" email domain note in the fraud warning (kept exactly as supplied).
 - **Draft wording to approve:** the About Us vision and values (derived from the supplied "Our Approach" copy), the short "Background" and "Business purpose" paragraphs, and the "Gold in Ghana" page.
 - **Gold in Ghana** is deliberately general: no production figures or statistics. Regional and regulatory statements were checked against public sources (including the Ghana Gold Board website) in December 2026. Ghana's gold-trading rules are changing, so please have the regulatory paragraph reviewed before launch.
 - No licences, certifications, partnerships, approvals or statistics are stated anywhere.
