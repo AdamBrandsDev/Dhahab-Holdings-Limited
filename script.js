@@ -146,6 +146,21 @@
     parallax();
   }
 
+  /* ---- Background-style videos: respect reduced motion, play only while visible ---- */
+  $$('video[data-dh-video]').forEach(function (v) {
+    v.muted = true;
+    if (reduce) {            // reduced motion: no autoplay, show native controls so the visitor can choose
+      v.pause();
+      v.controls = true;
+      return;
+    }
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) play(); else v.pause(); });
+    }, { threshold: 0.25 }).observe(v);
+  });
+
   /* ---- Contact enquiry form (DEMO: validates, then shows a thank-you) --- */
   var form = $('#dh-enquiry-form');
   if (form) {

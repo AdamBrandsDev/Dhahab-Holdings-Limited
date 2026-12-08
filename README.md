@@ -41,10 +41,10 @@ Headings: Montserrat. Body: Inter.
 
 ## Logo
 Only ONE logo file was supplied with this brief (the white-on-dark version), so the header, footer and preloader
-all use it: `assets/images/logo/logo-primary.png` (transparent PNG of the supplied artwork, unaltered proportions
+all use it: `assets/images/logo/Logo_Secondary_White.png` (transparent PNG of the supplied artwork, unaltered proportions
 and colours; the untouched original is `logo-original-supplied.jpg`).
 The three logo concepts were not attached. When the final logo is chosen:
-1. Replace `assets/images/logo/logo-primary.png` (keep the filename), or change `LOGO`, `LOGO_W`, `LOGO_H` at the top of `tools/build.py` and rebuild.
+1. Replace `assets/images/logo/Logo_Secondary_White.png` (keep the filename), or change `LOGO`, `LOGO_W`, `LOGO_H` at the top of `tools/build.py` and rebuild.
 2. The header, footer and preloader sit on charcoal, so use a light/white version of the logo.
 
 ## IMPORTANT: photography

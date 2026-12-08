@@ -630,7 +630,7 @@ body{margin:0;background:#FFFFFF}
    ========================================================================== */
 .dh-wwd-head{margin-bottom:clamp(2.5rem,5vw,4.5rem)}
 
-.dh-wwd-services{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,7vw,8rem);align-items:start}
+.dh-wwd-services{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,7vw,8rem);align-items:center}
 .dh-wwd-services__head{position:sticky;top:calc(var(--dh-header-h) + 2rem)}
 .dh-wwd-list{list-style:none;margin:0;padding:0}
 .dh-wwd-service{position:relative;display:grid;grid-template-columns:minmax(3.5rem,6rem) minmax(0,1fr);column-gap:clamp(1rem,2.5vw,2rem);row-gap:.75rem;padding-block:clamp(2rem,3.5vw,3rem);border-top:1px solid var(--dh-line)}
@@ -697,3 +697,131 @@ body{margin:0;background:#FFFFFF}
   .dh-wwd-service{grid-template-columns:3rem minmax(0,1fr)}
   .dh-faq__a{padding-right:0}
 }
+
+/* ==========================================================================
+   20. HOME: "WHO WE ARE" + "OUR APPROACH" REFINEMENT
+   Additive only. Unique prefixes: .dh-who* and .dh-appr*. No existing rule is changed.
+   ========================================================================== */
+
+/* ---- Who we are: editorial header row + staggered, overlapping image pair ---- */
+.dh-who{overflow:hidden}
+.dh-who__head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1.75rem 3rem;padding-bottom:clamp(1.75rem,3vw,2.75rem);border-bottom:1px solid var(--dh-line)}
+.dh-who__title{max-width:15em;font-size:clamp(2rem,4.8vw,4.75rem);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.dh-who__head .dh-link{margin-bottom:.4rem;white-space:nowrap}
+
+.dh-who__stage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);margin-top:clamp(2.5rem,5vw,4.5rem);align-items:start}
+.dh-who__fig{position:relative}
+.dh-who__frame{position:relative;overflow:hidden;background:#E9E5DA}
+.dh-who__frame img{position:absolute;top:-8%;left:0;width:100%;height:116%;object-fit:cover}
+
+/* large landscape image bleeds to the right edge of the viewport */
+.dh-who__fig--main{grid-column:4 / -1;grid-row:1;margin-right:calc(var(--dh-gutter) * -1)}
+.dh-who__fig--main .dh-who__frame{aspect-ratio:16/11}
+.dh-who__fig--main::before{content:"";position:absolute;inset:1.5rem 0 -1.5rem 1.5rem;border:1px solid var(--dh-gold);opacity:.55;pointer-events:none}
+.dh-who__fig--main .dh-who__frame{z-index:1}
+
+/* smaller portrait overlaps its lower-left corner, cut out with a white ring */
+.dh-who__fig--sub{grid-column:1 / 5;grid-row:1;z-index:2;margin-top:clamp(4rem,10vw,9rem)}
+.dh-who__fig--sub .dh-who__frame{aspect-ratio:4/5;box-shadow:0 0 0 clamp(.5rem,.9vw,.9rem) #FFFFFF}
+
+/* ---- Our approach: image band + overlapping sheet with a vertical principle list ---- */
+.dh-appr{padding-block:0 var(--dh-section-y)}
+.dh-appr__band{position:relative;height:clamp(15rem,34vw,30rem);overflow:hidden;background:#E9E5DA}
+.dh-appr__band img{position:absolute;top:-12%;left:0;width:100%;height:124%;object-fit:cover}
+
+.dh-appr__sheet{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);
+  margin:calc(clamp(2.5rem,6vw,6rem) * -1) var(--dh-gutter) 0;padding:clamp(2rem,4.5vw,4.5rem) clamp(1.5rem,4.5vw,4.5rem);
+  background:#FFFFFF;border-top:2px solid var(--dh-gold)}
+.dh-appr__side{grid-column:1 / 5;display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;align-items:flex-start}
+.dh-appr__main{grid-column:5 / -1}
+.dh-appr__lead{max-width:30em!important;font-family:var(--dh-font-heading);font-weight:300;font-size:clamp(1.4rem,2.6vw,2.4rem);line-height:1.3;letter-spacing:-.015em;color:var(--dh-charcoal)}
+
+.dh-appr__list{margin-top:clamp(2rem,4vw,3.5rem)}
+.dh-appr__item{position:relative;display:grid;grid-template-columns:clamp(3rem,5vw,4.5rem) minmax(0,1fr);align-items:baseline;padding-block:1.35rem;border-top:1px solid var(--dh-line)}
+.dh-appr__item:last-child{border-bottom:1px solid var(--dh-line)}
+.dh-appr__item::before{content:"";position:absolute;top:-1px;left:0;width:3rem;height:2px;background:var(--dh-gold);transition:width .8s var(--dh-ease)}
+.dh-appr__item:hover::before{width:100%}
+/* staggered indent: each principle steps further in */
+.dh-appr__item:nth-child(2){padding-left:clamp(0rem,5vw,4.5rem)}
+.dh-appr__item:nth-child(3){padding-left:clamp(0rem,10vw,9rem)}
+.dh-appr__no{font-family:var(--dh-font-heading);font-weight:200;font-size:1.25rem;letter-spacing:-.02em;color:var(--dh-text-soft)}
+.dh-appr__term{font-family:var(--dh-font-heading);font-weight:300;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.15;letter-spacing:-.02em;color:var(--dh-charcoal);transition:transform .6s var(--dh-ease)}
+.dh-appr__item:hover .dh-appr__term{transform:translateX(.6rem)}
+
+@media (max-width:980px){
+  .dh-who__head{grid-template-columns:1fr;align-items:start}
+  .dh-who__stage{grid-template-columns:1fr;margin-top:2.5rem}
+  .dh-who__fig--main{grid-column:1;margin-right:calc(var(--dh-gutter) * -1)}
+  .dh-who__fig--main .dh-who__frame{aspect-ratio:4/3}
+  .dh-who__fig--main::before{inset:1rem 0 -1rem 1rem}
+  .dh-who__fig--sub{grid-column:1;grid-row:2;width:52%;margin-top:-16%;margin-left:0}
+  .dh-who__fig--sub .dh-who__frame{aspect-ratio:4/5}
+  .dh-who{padding-bottom:calc(var(--dh-section-y) + 2rem)}
+
+  .dh-appr__sheet{grid-template-columns:1fr;row-gap:2rem}
+  .dh-appr__side{display:contents}
+  .dh-appr__side .dh-heading{grid-column:1;order:1}
+  .dh-appr__main{grid-column:1;order:2}
+  .dh-appr__side .dh-link{grid-column:1;order:3;justify-self:start}
+}
+@media (max-width:360px){
+  .dh-who__title{font-size:1.65rem}
+}
+@media (max-width:620px){
+  .dh-appr__sheet{margin-inline:calc(var(--dh-gutter) * .6);padding:1.75rem 1.25rem}
+  .dh-appr__item:nth-child(2),.dh-appr__item:nth-child(3){padding-left:0}
+  .dh-who__fig--sub{width:58%;margin-top:-22%}
+}
+@media (prefers-reduced-motion:reduce){
+  .dh-appr__term,.dh-appr__item::before{transition:none}
+}
+
+/* ==========================================================================
+   21. WHAT WE DO "OUR SERVICES" (image + accordion list) and HOME "GOLD IN GHANA" VIDEO
+   Additive only. Unique prefixes: .dh-svcx* and .dh-gold-video*. No existing rule is changed.
+   ========================================================================== */
+
+/* ---- Our services: image above heading (left), refined accordion list (right) ---- */
+.dh-svcx__intro{position:sticky;top:calc(var(--dh-header-h) + 2rem);display:grid;gap:clamp(1.5rem,3vw,2.5rem);align-content:start}
+.dh-svcx__media{position:relative;overflow:hidden;aspect-ratio:4/3;background:#E9E5DA;margin:0}
+.dh-svcx__media img{position:absolute;top:-8%;left:0;width:100%;height:116%;object-fit:cover}
+
+.dh-svcx__list{list-style:none;margin:0;padding:0}
+.dh-svcx__item{position:relative;border-top:1px solid var(--dh-line)}
+.dh-svcx__item:first-child{border-top:0}
+.dh-svcx__item:not(:first-child)::before{content:"";position:absolute;top:-1px;left:0;width:3rem;height:2px;background:var(--dh-gold);transition:width .8s var(--dh-ease);pointer-events:none}
+.dh-svcx__item:hover::before,.dh-svcx__item:focus-within::before{width:6rem}
+
+.dh-svcx__sum{display:grid;grid-template-columns:clamp(2.25rem,4vw,3.25rem) minmax(0,1fr) auto;align-items:center;gap:0 1rem;padding-block:clamp(1.35rem,2.4vw,1.9rem);cursor:pointer;list-style:none}
+.dh-svcx__sum::-webkit-details-marker{display:none}
+.dh-svcx__sum::marker{content:""}
+.dh-svcx__item:first-child .dh-svcx__sum{padding-top:0}
+.dh-svcx__num{font-family:var(--dh-font-heading);font-weight:300;font-size:.8125rem;letter-spacing:.12em;color:var(--dh-text-soft)}
+.dh-svcx__title{margin:0;font-family:var(--dh-font-heading);font-weight:500;font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.25;letter-spacing:-.01em;color:var(--dh-charcoal);transition:transform .5s var(--dh-ease)}
+.dh-svcx__arrow{display:block;width:1.75rem;text-align:right;font-family:var(--dh-font-body);font-size:1.25rem;line-height:1;color:var(--dh-charcoal);transition:transform .5s var(--dh-ease)}
+.dh-svcx__arrow::before{content:"\2192"}
+.dh-svcx__sum:hover .dh-svcx__title{transform:translateX(.35rem)}
+.dh-svcx__sum:hover .dh-svcx__arrow{transform:translateX(.3rem)}
+.dh-svcx__details[open] .dh-svcx__arrow{transform:rotate(90deg)}
+.dh-svcx__details[open] .dh-svcx__sum:hover .dh-svcx__arrow{transform:rotate(90deg) translateX(.3rem)}
+
+.dh-svcx__body{padding:0 0 clamp(1.5rem,2.6vw,2.1rem) calc(clamp(2.25rem,4vw,3.25rem) + 1rem)}
+.dh-svcx__body p{max-width:34rem;font-size:.9375rem;line-height:1.7;color:var(--dh-text-soft)}
+.dh-svcx__details[open] .dh-svcx__body{animation:dh-svcx-in .55s var(--dh-ease)}
+@keyframes dh-svcx-in{from{opacity:0;transform:translateY(-.5rem)}to{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .dh-svcx__intro{position:static}
+  .dh-svcx__media{aspect-ratio:16/10}
+}
+@media (max-width:620px){
+  .dh-svcx__sum{gap:0 .75rem}
+  .dh-svcx__body{padding-left:calc(clamp(2.25rem,4vw,3.25rem) + .75rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  .dh-svcx__details[open] .dh-svcx__body{animation:none}
+}
+
+/* ---- Home: Gold in Ghana video (replaces the still image, same frame and proportions) ---- */
+.dh-gold-video{background:var(--dh-charcoal)}
+.dh-gold-video__el{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--dh-charcoal)}

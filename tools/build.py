@@ -6,11 +6,11 @@ It exists so the shared header/footer stay identical on every page:
     edit partials/header.html or partials/footer.html  ->  python3 tools/build.py
 
 Page bodies live in src/*.html (a small "key: value" header, a line with ---, then HTML).
-To swap the logo: replace assets/images/logo/logo-primary.png (or change LOGO below).
+To swap the logo: replace assets/images/logo/Logo_Secondary_White.png (or change LOGO below).
 """
 import os, re, glob
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-LOGO, LOGO_W, LOGO_H = 'assets/images/logo/logo-primary.png', 1820, 460
+LOGO, LOGO_W, LOGO_H = 'assets/images/logo/Logo_Secondary_White.png', 1820, 460
 rd = lambda p: open(os.path.join(ROOT, p), encoding='utf-8').read()
 
 layout, header, footer, cta = rd('partials/layout.html'), rd('partials/header.html'), rd('partials/footer.html'), rd('partials/cta.html')
