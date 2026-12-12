@@ -31,7 +31,8 @@ tools/make_placeholders.py   Regenerates the placeholder images (not needed once
 ## Shared header / footer
 Header, footer and closing call-to-action are identical on every page. To change them, edit
 `partials/header.html` / `footer.html` / `cta.html` and run `python3 tools/build.py` (Python 3 only, no packages).
-If you prefer not to run Python, make the same edit in each of the 7 HTML files.
+The builder updates the 7 published pages from their matching `src/` page bodies; extra/older files in `src/`
+are not published. The generated HTML stays static, so pages still work without JavaScript or a server.
 In WordPress these map directly to the theme's header.php / footer.php (or Elementor header/footer templates).
 
 ## Brand system (style.css, section 1)

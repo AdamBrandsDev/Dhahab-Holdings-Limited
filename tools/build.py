@@ -8,9 +8,18 @@ It exists so the shared header/footer stay identical on every page:
 Page bodies live in src/*.html (a small "key: value" header, a line with ---, then HTML).
 To swap the logo: replace assets/images/logo/Logo_Secondary_White.png (or change LOGO below).
 """
-import os, re, glob
+import os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LOGO, LOGO_W, LOGO_H = 'assets/images/logo/Logo_Secondary_White.png', 1820, 460
+PAGE_SOURCES = (
+    'about.html',
+    'compliance-policies.html',
+    'contact.html',
+    'gold-in-ghana.html',
+    'index.html',
+    'what-we-do.html',
+    'where-we-operate.html',
+)
 rd = lambda p: open(os.path.join(ROOT, p), encoding='utf-8').read()
 
 layout, header, footer, cta = rd('partials/layout.html'), rd('partials/header.html'), rd('partials/footer.html'), rd('partials/cta.html')
@@ -22,7 +31,8 @@ def mark_current(html, filename):
     # aria-current on matching nav/footer links (no hash links)
     return re.sub(r'(<a class="dh-nav__link" href="%s")' % re.escape(filename), r'\1 aria-current="page"', html)
 
-for path in sorted(glob.glob(os.path.join(ROOT, 'src', '*.html'))):
+for source in PAGE_SOURCES:
+    path = os.path.join(ROOT, 'src', source)
     raw = open(path, encoding='utf-8').read()
     meta_txt, body = raw.split('\n---\n', 1)
     meta = dict(l.split(': ', 1) for l in meta_txt.strip().splitlines())
