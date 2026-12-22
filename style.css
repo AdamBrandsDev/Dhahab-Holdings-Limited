@@ -217,7 +217,7 @@ body{margin:0;background:#FFFFFF}
 .dh-cta__content{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(1.5rem,3vw,2.5rem)}
 .dh-cta__content .dh-heading{max-width:20ch;color:#FFFFFF}
 .dh-cta__content .dh-heading::before{margin-inline:auto}
-.dh-cta__text{color:var(--dh-on-dark-soft);font-size:1.0625rem}
+.dh-cta__text{color:var(--dh-on-dark-soft);font-size:1.0625rem; max-width: 650px;}
 
 /* 9. INNER-PAGE COMPONENTS -------------------------------------------------- */
 .dh-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(3rem,7vw,8rem);align-items:center}
@@ -414,7 +414,7 @@ body{margin:0;background:#FFFFFF}
 
 .dh-about-approach{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(3rem,7vw,8rem);align-items:start}
 .dh-about-approach__intro{display:grid;gap:clamp(2rem,4vw,3.5rem)}
-.dh-about-approach__figure .dh-frame{aspect-ratio:4/5;max-width:30rem}
+.dh-about-approach__figure .dh-frame{aspect-ratio:4/5}
 .dh-about-principles{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .dh-about-principle{position:relative;display:grid;grid-template-columns:minmax(3.5rem,5.5rem) minmax(0,1fr);gap:clamp(1rem,2.5vw,2rem);padding-block:clamp(1.75rem,3vw,2.5rem);border-top:1px solid var(--dh-line)}
 .dh-about-principle:first-child{padding-top:0;border-top:0}
@@ -660,9 +660,9 @@ body{margin:0;background:#FFFFFF}
 .dh-wwd-panel__title{font-family:var(--dh-font-heading);font-weight:300;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.015em}
 .dh-wwd-panel__body p{color:var(--dh-text-soft)}
 .dh-wwd-checks{list-style:none;margin:0 0 .75rem;padding:0;width:100%;display:grid;gap:0}
-.dh-wwd-checks li{position:relative;padding:.85rem 0 .85rem 1.75rem;border-top:1px solid var(--dh-line);color:var(--dh-charcoal)}
+.dh-wwd-checks li{display:flex;align-items:center;gap:.75rem;padding:.85rem 0;border-top:1px solid var(--dh-line);color:var(--dh-charcoal)}
 .dh-wwd-checks li:last-child{border-bottom:1px solid var(--dh-line)}
-.dh-wwd-checks li::before{content:"";position:absolute;left:0;top:1.4rem;width:.75rem;height:2px;background:var(--dh-gold)}
+.dh-wwd-check-icon{flex:0 0 1rem;width:1rem;text-align:center;font-size:.85rem;line-height:1.75;color:var(--dh-gold)}
 .dh-wwd-panel__body .dh-btn{margin-top:auto}
 
 .dh-wwd-timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(1.25rem,2.5vw,2.5rem)}
@@ -805,8 +805,7 @@ body{margin:0;background:#FFFFFF}
 .dh-svcx__item:first-child .dh-svcx__sum{padding-top:0}
 .dh-svcx__num{font-family:var(--dh-font-heading);font-weight:300;font-size:.8125rem;letter-spacing:.12em;color:var(--dh-text-soft)}
 .dh-svcx__title{margin:0;font-family:var(--dh-font-heading);font-weight:500;font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.25;letter-spacing:-.01em;color:var(--dh-charcoal);transition:transform .5s var(--dh-ease)}
-.dh-svcx__arrow{display:block;width:1.75rem;text-align:right;font-family:var(--dh-font-body);font-size:1.25rem;line-height:1;color:var(--dh-charcoal);transition:transform .5s var(--dh-ease)}
-.dh-svcx__arrow::before{content:"\2192"}
+.dh-svcx__arrow{display:block;width:1.75rem;text-align:right;font-size:1.25rem;line-height:1;color:var(--dh-charcoal);transition:transform .5s var(--dh-ease)}
 .dh-svcx__sum:hover .dh-svcx__title{transform:translateX(.35rem)}
 .dh-svcx__sum:hover .dh-svcx__arrow{transform:translateX(.3rem)}
 .dh-svcx__details[open] .dh-svcx__arrow{transform:rotate(90deg)}
@@ -832,3 +831,86 @@ body{margin:0;background:#FFFFFF}
 /* ---- Home: Gold in Ghana video (replaces the still image, same frame and proportions) ---- */
 .dh-gold-video{background:var(--dh-charcoal)}
 .dh-gold-video__el{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--dh-charcoal)}
+
+/* ==========================================================================
+   22. IMAGE SIZE AND HOW-IT-WORKS REFINEMENTS
+   Scoped refinements keep existing image groups and exceptions unchanged.
+   ========================================================================== */
+
+/* Page banners are more compact, except the Contact banner requested to remain unchanged. */
+.dh-pagehero:not(.dh-pagehero--preserve){
+  min-height:clamp(22rem,52vh,30rem);
+}
+
+/* Keep full-width media proportions while reducing image height. */
+.dh-intro__figure .dh-frame,
+.dh-split__figure .dh-frame,
+.dh-about-story__figure .dh-frame,
+.dh-about-approach__figure .dh-frame{
+  aspect-ratio:4/3;
+}
+.dh-card__media{
+  aspect-ratio:4/3;
+}
+.dh-who__fig--main .dh-who__frame{
+  aspect-ratio:16/9;
+}
+.dh-who__fig--sub .dh-who__frame{
+  aspect-ratio:4/3;
+}
+
+/* Image-led sections are shorter without changing their existing aspect ratios. */
+.dh-approach__media{
+  min-height:min(36rem,90vh);
+}
+.dh-about-purpose{
+  min-height:min(30rem,90vh);
+}
+.dh-wwd-band{
+  height:clamp(14rem,26vw,20rem);
+}
+.dh-appr__band{
+  height:clamp(15rem,28vw,24rem);
+}
+.dh-cta{
+  min-height:min(36rem,90vh);
+}
+
+/* Keep the five-step process visually connected on wide desktop screens. */
+#how-it-works .dh-container{
+  max-width:90rem;
+  /* margin-inline:auto; */
+}
+.dh-wwd-timeline{
+  column-gap:clamp(1rem,1.5vw,1.75rem);
+}
+.dh-wwd-step::before{
+  width:calc(100% + clamp(1rem,1.5vw,1.75rem));
+}
+
+@media (max-width:980px){
+  .dh-approach__media{
+    min-height:28rem;
+  }
+  .dh-about-purpose{
+    min-height:28rem;
+  }
+  .dh-cta{
+    min-height:min(34rem,90vh);
+  }
+}
+
+@media (max-width:620px){
+  .dh-pagehero:not(.dh-pagehero--preserve){
+    min-height:clamp(21rem,58vh,26rem);
+  }
+  .dh-wwd-band{
+    height:clamp(13rem,58vw,18rem);
+  }
+  .dh-appr__band{
+    height:clamp(13rem,60vw,20rem);
+  }
+  .dh-cta{
+    min-height:min(32rem,90vh);
+  }
+}
